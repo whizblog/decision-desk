@@ -1,0 +1,125 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getPosts, formatDate } from '../lib/content.js';
+import { withBase } from '../lib/paths.js';
+import { renderMarkdown } from '../../lib/markdown.mjs';
+const posts = await getPosts();
+const criteria = [
+  ['quiet', 'Quiet focus'],
+  ['access', 'Easy to reach'],
+  ['space', 'Room to spread out'],
+];
+---
+
+<Layout>
+  <section class="decision-heading container">
+    <span class="eyebrow">MAKE THE TRADEOFF VISIBLE</span>
+    <h1>
+      A good choice
+      <br />
+      starts with <em>your priorities.</em>
+    </h1>
+    <p>
+      Compare three fictional workspaces. Move the weights and watch the
+      reasoning change.
+    </p>
+  </section>
+  <section class="decision-app container" id="collection">
+    <aside class="weight-panel">
+      <span class="eyebrow">WHAT MATTERS TO YOU?</span>
+      <h2>Set the balance.</h2>
+      {criteria.map(([key, label]) => (
+        <label class="weight-control" for={'weight-' + key}>
+          <span>
+            {label}
+            <output for={'weight-' + key} id={'output-' + key}>
+              3
+            </output>
+          </span>
+          <input
+            type="range"
+            min="0"
+            max="5"
+            step="1"
+            value="3"
+            id={'weight-' + key}
+            data-weight={key}
+          />
+          <span class="range-ends">
+            <small>Not a priority</small>
+            <small>Very important</small>
+          </span>
+        </label>
+      ))}
+      <button type="button" class="reset-weights">
+        Reset weights
+      </button>
+      <p class="page-note">
+        Scores are illustrative, from 0 to 10. Weights stay in your browser and
+        do not write to Whiz.
+      </p>
+    </aside>
+    <div class="comparison">
+      <div class="recommendation" aria-live="polite">
+        <span class="eyebrow">WITH THESE PRIORITIES</span>
+        <h2 id="recommendation">Your comparison is ready.</h2>
+        <p id="score-explanation">
+          Every option is shown below so you can inspect the tradeoff.
+        </p>
+      </div>
+      <div class="matrix-scroll">
+        <table class="comparison-matrix">
+          <caption>Fictional workspace comparison</caption>
+          <thead>
+            <tr>
+              <th scope="col">Workspace</th>
+              {criteria.map(([, label]) => (
+                <th scope="col">{label}</th>
+              ))}
+              <th scope="col">Weighted score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {posts.map((p) => (
+              <tr
+                data-option
+                data-id={p.slug}
+                data-title={p.title}
+                data-scores={JSON.stringify(p.metadata.scores)}
+              >
+                <th scope="row">
+                  <a href={withBase('/entry/' + p.slug + '/')}>{p.title}</a>
+                  <span>
+                    {new Intl.NumberFormat('en-IE', {
+                      style: 'currency',
+                      currency: 'EUR',
+                      maximumFractionDigits: 0,
+                    }).format(p.metadata.price / 100)}{' '}
+                    / fictional day rate
+                  </span>
+                </th>
+                {criteria.map(([key]) => (
+                  <td>
+                    {p.metadata.scores[key]}
+                    <span
+                      class="score-bar"
+                      style={'--score:' + p.metadata.scores[key]}
+                    ></span>
+                  </td>
+                ))}
+                <td>
+                  <strong data-total>—</strong>
+                  <small data-rank></small>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="page-note">
+        Formula: sum of each score × its weight, divided by the total weight. A
+        zero-weight criterion has no effect.
+      </p>
+    </div>
+  </section>
+</Layout>

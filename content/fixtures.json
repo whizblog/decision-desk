@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "decision-desk-garden",
+    "title": "Garden Room",
+    "summary": "A quiet ground-floor room with a leafy outlook.",
+    "content": "## What this option offers\n\nA quiet ground-floor room with a leafy outlook. The comparison uses illustrative scores from zero to ten, not live reviews or real venue data.\n\n### Read the tradeoff\n\nA weighted score is a way to make your preferences visible. It is not a substitute for checking the details that matter to your own decision.\n\nAll places and prices in this sample are fictional.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-decision-desk"],
+    "metadata": {
+      "starter": "decision-desk",
+      "kind": "option",
+      "price": 18000,
+      "scores": {
+        "quiet": 9,
+        "access": 7,
+        "space": 6
+      }
+    }
+  },
+  {
+    "slug": "decision-desk-loft",
+    "title": "The Loft",
+    "summary": "A generous open room, best when you need to spread out.",
+    "content": "## What this option offers\n\nA generous open room, best when you need to spread out. The comparison uses illustrative scores from zero to ten, not live reviews or real venue data.\n\n### Read the tradeoff\n\nA weighted score is a way to make your preferences visible. It is not a substitute for checking the details that matter to your own decision.\n\nAll places and prices in this sample are fictional.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-decision-desk"],
+    "metadata": {
+      "starter": "decision-desk",
+      "kind": "option",
+      "price": 22000,
+      "scores": {
+        "quiet": 6,
+        "access": 6,
+        "space": 10
+      }
+    }
+  },
+  {
+    "slug": "decision-desk-corner",
+    "title": "Corner Studio",
+    "summary": "A compact studio close to the fictional station.",
+    "content": "## What this option offers\n\nA compact studio close to the fictional station. The comparison uses illustrative scores from zero to ten, not live reviews or real venue data.\n\n### Read the tradeoff\n\nA weighted score is a way to make your preferences visible. It is not a substitute for checking the details that matter to your own decision.\n\nAll places and prices in this sample are fictional.",
+    "status": "published",
+    "post_type": "post",
+    "date": "2026-12-01T10:00:00Z",
+    "pinned": false,
+    "featured_image": "",
+    "tags": ["starter-decision-desk"],
+    "metadata": {
+      "starter": "decision-desk",
+      "kind": "option",
+      "price": 14000,
+      "scores": {
+        "quiet": 7,
+        "access": 10,
+        "space": 5
+      }
+    }
+  }
+]
