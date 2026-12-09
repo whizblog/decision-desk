@@ -14,7 +14,25 @@ if (rows.length) {
     for (const input of inputs)
       document.getElementById('output-' + input.dataset.weight).textContent =
         input.value;
-    const ranked = rankOptions(options, weights),
+    const budget = document.getElementById('comparison-budget');
+    const limit =
+      budget?.value && budget.validity.valid
+        ? Number(budget.value) * 100
+        : Infinity;
+    const eligible = options.filter(
+      (o) =>
+        Number(rows.find((r) => r.dataset.id === o.id).dataset.price) <= limit,
+    );
+    for (const row of rows)
+      row.hidden = !eligible.some((o) => o.id === row.dataset.id);
+    if (!eligible.length) {
+      document.getElementById('recommendation').textContent =
+        'No workspace is within this budget.';
+      document.getElementById('score-explanation').textContent =
+        'Increase the budget or clear it.';
+      return;
+    }
+    const ranked = rankOptions(eligible, weights),
       total = criteria.reduce((s, k) => s + weights[k], 0);
     document.getElementById('recommendation').textContent = total
       ? ranked.filter((o) => Math.abs(o.score - ranked[0].score) < 1e-9)

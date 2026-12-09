@@ -12,22 +12,33 @@ const criteria = [
 ---
 
 <Layout>
-  <section class="decision-heading container">
-    <span class="eyebrow">MAKE THE TRADEOFF VISIBLE</span>
-    <h1>
-      A good choice
-      <br />
-      starts with <em>your priorities.</em>
-    </h1>
-    <p>
-      Compare three fictional workspaces. Move the weights and watch the
-      reasoning change.
-    </p>
-  </section>
+  <div class="task-bar container">
+    <h1>Workspace comparison</h1>
+    <div class="task-tools">
+      <label>
+        Budget / day (€){' '}
+        <input
+          id="comparison-budget"
+          type="number"
+          min="0"
+          step="1"
+          placeholder="Any"
+        />
+      </label>
+      <button id="save-comparison">Save comparison</button>
+      <button id="load-comparison">Restore saved</button>
+    </div>
+    <p id="comparison-status" role="status"></p>
+  </div>
   <section class="decision-app container" id="collection">
     <aside class="weight-panel">
       <span class="eyebrow">WHAT MATTERS TO YOU?</span>
-      <h2>Set the balance.</h2>
+      <h2>Criteria weights</h2>
+      <div class="task-tools">
+        <button data-preset="equal">Equal</button>
+        <button data-preset="quiet">Focus</button>
+        <button data-preset="access">Access</button>
+      </div>
       {criteria.map(([key, label]) => (
         <label class="weight-control" for={'weight-' + key}>
           <span>
@@ -85,6 +96,7 @@ const criteria = [
                 data-option
                 data-id={p.slug}
                 data-title={p.title}
+                data-price={p.metadata.price}
                 data-scores={JSON.stringify(p.metadata.scores)}
               >
                 <th scope="row">
@@ -122,4 +134,9 @@ const criteria = [
       </p>
     </div>
   </section>
+  <script
+    is:inline
+    type="module"
+    src={withBase('/workspace.js?v=task2')}
+  ></script>
 </Layout>
